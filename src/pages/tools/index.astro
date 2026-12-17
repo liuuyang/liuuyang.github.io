@@ -1,0 +1,37 @@
+---
+import Base from '../../layouts/Base.astro';
+import { getCollection } from 'astro:content';
+
+const tools = (await getCollection('tools')).sort(
+  (a, b) => a.data.order - b.data.order
+);
+---
+
+<Base title="工具 · 工具箱" description="自己写的小工具，全部单文件、免安装。">
+  <section class="hero">
+    <h1>工具</h1>
+    <p class="lede">都是单文件、免安装。下载包里带一份 README，写清了限制和已知问题。</p>
+  </section>
+
+  <div class="tool-grid">
+    {
+      tools.map((tool) => (
+        <a class="tool-card" href={`/tools/${tool.id}/`}>
+          <h3>{tool.data.name}</h3>
+          <p>{tool.data.tagline}</p>
+          <div class="tool-meta">
+            <span>v{tool.data.version}</span>
+            {tool.data.platforms.map((p) => (
+              <span>{p}</span>
+            ))}
+            {tool.data.size && <span>{tool.data.size}</span>}
+          </div>
+        </a>
+      ))
+    }
+  </div>
+
+  <section class="prose">
+    <p>想加一个新工具？在 <code>src/content/tools/</code> 里复制一份 md，改字段就行，列表和首页会自动更新。</p>
+  </section>
+</Base>

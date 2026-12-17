@@ -1,0 +1,70 @@
+---
+import Base from '../layouts/Base.astro';
+import { getCollection } from 'astro:content';
+
+const tools = (await getCollection('tools')).sort(
+  (a, b) => a.data.order - b.data.order
+);
+const posts = (await getCollection('blog', ({ data }) => !data.draft)).sort(
+  (a, b) => b.data.pubDate.valueOf() - a.data.pubDate.valueOf()
+);
+const recent = posts.slice(0, 5);
+---
+
+<Base title="工具箱 · 小工具与踩坑笔记">
+  <section class="hero">
+    <h1>自己写的小工具，<br />和写它们时踩过的坑。</h1>
+    <p class="lede">
+      不做安装向导、不要登录、不塞广告。每个工具一个 exe，解压就能跑；踩到的问题写进文章，省得别人再踩一遍。
+    </p>
+  </section>
+
+  <section>
+    <div class="section-head">
+      <h2>工具</h2>
+      <a href="/tools/">全部 →</a>
+    </div>
+    <div class="tool-grid">
+      {
+        tools.map((tool) => (
+          <a class="tool-card" href={`/tools/${tool.id}/`}>
+            <h3>{tool.data.name}</h3>
+            <p>{tool.data.tagline}</p>
+            <div class="tool-meta">
+              <span>v{tool.data.version}</span>
+              {tool.data.platforms.map((p) => (
+                <span>{p}</span>
+              ))}
+            </div>
+          </a>
+        ))
+      }
+    </div>
+  </section>
+
+  <section>
+    <div class="section-head">
+      <h2>最近写的</h2>
+      <a href="/blog/">全部 →</a>
+    </div>
+    <ul class="post-list">
+      {
+        recent.map((post) => (
+          <li>
+            <a href={`/blog/${post.id}/`}>
+              <div class="post-title">{post.data.title}</div>
+              <div class="post-meta">
+                {post.data.pubDate.toLocaleDateString('zh-CN', {
+                  year: 'numeric',
+                  month: '2-digit',
+                  day: '2-digit',
+                })}
+                {post.data.tags.length > 0 && ` · ${post.data.tags.join(' / ')}`}
+              </div>
+            </a>
+          </li>
+        ))
+      }
+    </ul>
+  </section>
+</Base>

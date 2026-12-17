@@ -1,0 +1,55 @@
+---
+import Base from '../../layouts/Base.astro';
+import { getCollection, render } from 'astro:content';
+import type { CollectionEntry } from 'astro:content';
+
+export async function getStaticPaths() {
+  const tools = await getCollection('tools');
+  return tools.map((tool: CollectionEntry<'tools'>) => ({
+    params: { slug: tool.id },
+    props: { tool },
+  }));
+}
+
+const { tool } = Astro.props;
+const { Content } = await render(tool);
+const meta = tool.data;
+---
+
+<Base title={`${meta.name} · 工具箱`} description={meta.tagline}>
+  <section class="tool-head">
+    <h1>{meta.name}</h1>
+    <p class="tagline">{meta.tagline}</p>
+    <div class="tool-actions">
+      {meta.download && (
+        <a class="btn primary" href={meta.download} rel="noopener">下载 v{meta.version}</a>
+      )}
+      {meta.repo && (
+        <a class="btn" href={meta.repo} rel="noopener">源码仓库</a>
+      )}
+      <a class="btn" href="/tools/">← 所有工具</a>
+    </div>
+    <dl class="spec">
+      <div>
+        <dt>版本</dt>
+        <dd>{meta.version}</dd>
+      </div>
+      <div>
+        <dt>平台</dt>
+        <dd>{meta.platforms.join(' / ') || '—'}</dd>
+      </div>
+      <div>
+        <dt>体积</dt>
+        <dd>{meta.size ?? '—'}</dd>
+      </div>
+      <div>
+        <dt>标签</dt>
+        <dd>{meta.tags.join(' · ') || '—'}</dd>
+      </div>
+    </dl>
+  </section>
+
+  <article class="prose">
+    <Content />
+  </article>
+</Base>

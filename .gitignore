@@ -1,0 +1,9 @@
+node_modules/
+dist/
+.astro/
+*.log
+.DS_Store
+
+# 打包产物与本地预览截图，不进仓库
+toolbox-site.zip
+preview/

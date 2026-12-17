@@ -1,0 +1,35 @@
+---
+import Base from '../../layouts/Base.astro';
+import { getCollection } from 'astro:content';
+
+const posts = (await getCollection('blog', ({ data }) => !data.draft)).sort(
+  (a, b) => b.data.pubDate.valueOf() - a.data.pubDate.valueOf()
+);
+---
+
+<Base title="文章 · 工具箱" description="写工具时踩过的坑，和顺手弄明白的原理。">
+  <section class="hero">
+    <h1>文章</h1>
+    <p class="lede">写工具时踩过的坑、顺手弄明白的原理。有代码的都贴了能跑的版本。</p>
+  </section>
+
+  <ul class="post-list">
+    {
+      posts.map((post) => (
+        <li>
+          <a href={`/blog/${post.id}/`}>
+            <div class="post-title">{post.data.title}</div>
+            <div class="post-meta">
+              {post.data.pubDate.toLocaleDateString('zh-CN', {
+                year: 'numeric',
+                month: '2-digit',
+                day: '2-digit',
+              })}
+              {post.data.tags.length > 0 && ` · ${post.data.tags.join(' / ')}`}
+            </div>
+          </a>
+        </li>
+      ))
+    }
+  </ul>
+</Base>

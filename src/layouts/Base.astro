@@ -1,0 +1,53 @@
+---
+import '../styles/global.css';
+
+interface Props {
+  title: string;
+  description?: string;
+}
+
+const {
+  title,
+  description = '自己做的小工具，和写它们时踩过的坑。',
+} = Astro.props;
+
+const path = Astro.url.pathname;
+const isTools = path.startsWith('/tools');
+const isBlog = path.startsWith('/blog');
+const year = new Date().getFullYear();
+---
+
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="alternate" type="application/rss+xml" title="RSS" href="/rss.xml" />
+  </head>
+  <body>
+    <header class="site-header">
+      <div class="wrap header-inner">
+        <a class="brand" href="/">
+          <span class="brand-mark">SD</span>
+          <span>工具箱</span>
+        </a>
+        <nav>
+          <a href="/tools/" aria-current={isTools ? 'page' : undefined}>工具</a>
+          <a href="/blog/" aria-current={isBlog ? 'page' : undefined}>文章</a>
+          <a href="/rss.xml">RSS</a>
+        </nav>
+      </div>
+    </header>
+
+    <main class="wrap">
+      <slot />
+    </main>
+
+    <footer class="site-footer">
+      <div class="wrap">© {year} · 静态站，没有后台也没有数据库 · 用 Astro 构建</div>
+    </footer>
+  </body>
+</html>
