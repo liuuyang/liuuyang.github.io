@@ -4,7 +4,7 @@ import { defineConfig } from 'astro/config';
 //   site: 'https://<你的用户名>.github.io'
 // 以后绑了自有域名，改成 'https://your-domain.com' 即可，其它地方不用动。
 export default defineConfig({
-  site: 'https://example.github.io',
+  site: 'https://liuuyang.github.io',
   output: 'static',
   build: {
     format: 'directory',
