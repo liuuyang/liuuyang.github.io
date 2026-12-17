@@ -4,8 +4,8 @@ tagline: BT / 磁力 / B 站视频下载器，Tauri 2 + Rust，单文件 8.7 MB�
 version: 0.1.0
 platforms: [Windows x64]
 size: 8.7 MB
-download: https://github.com/your-name/SimpleDownloader/releases/latest
-repo: https://github.com/your-name/SimpleDownloader
+download: https://github.com/liuuyang/SimpleDownloader/releases/latest
+repo: https://github.com/liuuyang/SimpleDownloader
 tags: [Rust, Tauri, BT, 下载]
 order: 1
 ---

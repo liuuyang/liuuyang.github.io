@@ -4,8 +4,8 @@ tagline: 同一套内核的命令行版：BT / 磁力 / B 站，一条命令跑�
 version: 0.1.0
 platforms: [Windows x64]
 size: 5.8 MB
-download: https://github.com/your-name/SimpleDownloader/releases/latest
-repo: https://github.com/your-name/SimpleDownloader
+download: https://github.com/liuuyang/SimpleDownloader/releases/latest
+repo: https://github.com/liuuyang/SimpleDownloader
 tags: [CLI, Rust, 自动化]
 order: 2
 ---
