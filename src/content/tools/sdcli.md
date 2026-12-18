@@ -7,7 +7,7 @@ size: 5.8 MB
 download: https://github.com/liuuyang/SimpleDownloader/releases/latest
 repo: https://github.com/liuuyang/SimpleDownloader
 tags: [CLI, Rust, 自动化]
-order: 2
+order: 3
 ---
 
 `SimpleDownloader` 的命令行版，和 GUI 共用 `btcore`（BT 引擎）和 `bilicore`（B 站逻辑），所以行为完全一致，只是没有窗口。
